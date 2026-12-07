@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn Quy trình Khám bệnh - BVĐK Quốc tế An Lão</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="hospital-topbar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><i class="bi bi-geo-alt-fill me-1"></i>Thôn Câu Hạ A, xã An Quang, TP. Hải Phòng</span>
+      <div class="d-flex align-items-center gap-2">
+        <a href="tel:02253922666" class="emergency-badge"><i class="bi bi-telephone-fill"></i> Cấp cứu: 02253.922.666</a>
+        <button type="button" class="font-scale-btn active" data-scale="normal" onclick="setFontScale('normal')">A</button>
+        <button type="button" class="font-scale-btn" data-scale="lg" onclick="setFontScale('lg')">A+</button>
+        <button type="button" class="font-scale-btn" data-scale="xl" onclick="setFontScale('xl')">A++</button>
+      </div>
+    </div>
+  </div>
+
+ <!-- Navbar đồng bộ 10 trang + CMS -->
+  <nav class="navbar navbar-expand-xl hospital-navbar sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2 me-2" href="index.html">
+        <div class="hospital-logo-slot" data-size="40"></div>
+        <div>
+          <div class="brand-title" style="font-size: 0.95rem;">BỆNH VIỆN ĐA KHOA QUỐC TẾ AN LÃO</div>
+          <div class="brand-subtitle" style="font-size: 0.7rem;">NƠI GỬI TRỌN NIỀM TIN • AN LAO INTERNATIONAL HOSPITAL</div>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-1" style="font-size: 0.86rem;">
+          <li class="nav-item"><a class="nav-link px-2" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="khoa-phong.html">Khoa & Phòng</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="bac-si.html">Bác sĩ</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="bang-gia-dich-vu.html">Bảng giá</a></li>
+          <li class="nav-item"><a class="nav-link px-2 text-primary fw-bold" href="huong-dan-kham.html">Hướng dẫn</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="tin-tuc.html">Tin tức</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="hoi-dap.html">Hỏi đáp</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="dat-lich.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="tra-cuu.html">Tra cứu</a></li>
+          <li class="nav-item ms-xl-1">
+            <a class="btn btn-outline-primary btn-sm fw-semibold px-2" href="admin.html">
+              <i class="bi bi-shield-lock me-1"></i>CMS
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="h2 fw-bold mb-1">Hướng dẫn Quy trình Khám bệnh Thông minh</h1>
+      <p class="mb-0 opacity-75">Tiếp đón nhanh qua CCCD gắn chip / VNeID • Di chuyển thuận tiện với 04 thang cuốn & 05 thang máy</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="medical-card p-4 p-lg-5">
+          <h3 class="section-heading mb-4">Quy trình 5 bước Khám chữa bệnh Ngoại trú</h3>
+          <div class="ms-2">
+            <div class="step-card">
+              <div class="step-number">1</div>
+              <h5 class="fw-bold text-primary">Đón tiếp & Đăng ký khám bệnh (Sảnh Tầng 1 – Tòa nhà số 1)</h5>
+              <p class="text-muted mb-0">Nhân viên Công tác xã hội & CSKH hỗ trợ lấy số tự động, quét mã <strong>CCCD gắn chip</strong> hoặc ứng dụng <strong>VNeID mức 2</strong> (tích hợp BHYT / Bảo lãnh viện phí) và hướng dẫn lên Tầng 2 bằng thang cuốn.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">2</div>
+              <h5 class="fw-bold text-primary">Khám lâm sàng tại Tầng 2 (Khu Khám bệnh Chuyên khoa)</h5>
+              <p class="text-muted mb-0">Người bệnh khám tại các phòng khám chuyên khoa (Nội, Ngoại, Sản – Phụ, Nhi, Tai Mũi Họng, Răng Hàm Mặt, Mắt). Bác sĩ thăm khám trực tiếp và chỉ định cận lâm sàng trên phần mềm HIS.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">3</div>
+              <h5 class="fw-bold text-primary">Thực hiện Xét nghiệm & Chẩn đoán hình ảnh tại Tầng 3</h5>
+              <p class="text-muted mb-0">Lấy mẫu máu/nước tiểu tại Tầng 3 (mẫu được chuyển tự động bằng băng chuyền lên Phòng Lab Tầng 5); chụp MRI 1.5T, CT 80 dãy, X-quang, siêu âm 4D hoặc nội soi tiêu hóa tại Tầng 3.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">4</div>
+              <h5 class="fw-bold text-primary">Tư vấn kết quả & Kê đơn điều trị</h5>
+              <p class="text-muted mb-0">Kết quả xét nghiệm (LIS) và hình ảnh (PACS) được truyền trực tiếp về máy tính phòng khám Tầng 2. Bác sĩ đọc kết quả, tư vấn phác đồ điều trị và cấp đơn thuốc điện tử.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">5</div>
+              <h5 class="fw-bold text-primary">Thanh toán & Lĩnh thuốc tại Tầng 1</h5>
+              <p class="text-muted mb-0">Thanh toán viện phí / đồng chi trả BHYT tại Quầy thanh toán Tầng 1 (hỗ trợ chuyển khoản QR, thẻ ngân hàng) và nhận thuốc tại Nhà thuốc GPP / Quầy cấp phát thuốc BHYT ngay cạnh sảnh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="medical-card p-4 mb-4">
+          <h4 class="section-heading mb-3">Checklist trước khi đi khám</h4>
+          <div class="d-grid gap-2">
+            <label class="p-3 rounded-3 border bg-light d-flex align-items-start gap-2" style="cursor:pointer;">
+              <input type="checkbox" class="form-check-input mt-1" />
+              <span class="small"><strong>CCCD gắn chip</strong> hoặc tài khoản <strong>VNeID mức 2</strong></span>
+            </label>
+            <label class="p-3 rounded-3 border bg-light d-flex align-items-start gap-2" style="cursor:pointer;">
+              <input type="checkbox" class="form-check-input mt-1" />
+              <span class="small"><strong>Thẻ Bảo hiểm bảo lãnh viện phí</strong> (nếu có)</span>
+            </label>
+            <label class="p-3 rounded-3 border bg-light d-flex align-items-start gap-2" style="cursor:pointer;">
+              <input type="checkbox" class="form-check-input mt-1" />
+              <span class="small"><strong>Nhịn ăn sáng 6 - 8 tiếng</strong> nếu xét nghiệm đường huyết, mỡ máu hoặc nội soi dạ dày</span>
+            </label>
+            <label class="p-3 rounded-3 border bg-light d-flex align-items-start gap-2" style="cursor:pointer;">
+              <input type="checkbox" class="form-check-input mt-1" />
+              <span class="small"><strong>Hồ sơ bệnh án / Đơn thuốc cũ</strong> để bác sĩ đối chiếu diễn biến bệnh</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="medical-card p-4 text-white" style="background: #005BAB;">
+          <h5 class="fw-bold mb-2"><i class="bi bi-telephone-inbound-fill me-2"></i>Tổng đài Đặt lịch & Hỗ trợ</h5>
+          <p class="small opacity-90 mb-3">Liên hệ ngay để được đặt lịch khám chuyên gia và tư vấn chuẩn bị trước khi thực hiện MRI, CT hoặc Nội soi.</p>
+          <a href="tel:02253922666" class="btn btn-warning text-dark fw-bold w-100">Gọi 02253.922.666</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hospital-footer">
+    <div class="container text-center small">
+      © 2026 Bệnh viện Đa khoa Quốc tế An Lão • Thôn Câu Hạ A, xã An Quang, TP. Hải Phòng
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/firebase-config.js"></script>
+</body>
+</html>

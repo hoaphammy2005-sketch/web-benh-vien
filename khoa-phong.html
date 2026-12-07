@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh mục Khoa & Phòng chức năng - BVĐK Quốc tế An Lão</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="hospital-topbar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><i class="bi bi-geo-alt-fill me-1"></i>Thôn Câu Hạ A, xã An Quang, TP. Hải Phòng</span>
+      <div class="d-flex align-items-center gap-2">
+        <a href="tel:02253922666" class="emergency-badge"><i class="bi bi-telephone-fill"></i> Cấp cứu: 02253.922.666</a>
+        <button type="button" class="font-scale-btn active" data-scale="normal" onclick="setFontScale('normal')">A</button>
+        <button type="button" class="font-scale-btn" data-scale="lg" onclick="setFontScale('lg')">A+</button>
+        <button type="button" class="font-scale-btn" data-scale="xl" onclick="setFontScale('xl')">A++</button>
+      </div>
+    </div>
+  </div>
+
+ <!-- Navbar đồng bộ 10 trang + CMS -->
+  <nav class="navbar navbar-expand-xl hospital-navbar sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2 me-2" href="index.html">
+        <div class="hospital-logo-slot" data-size="40"></div>
+        <div>
+          <div class="brand-title" style="font-size: 0.95rem;">BỆNH VIỆN ĐA KHOA QUỐC TẾ AN LÃO</div>
+          <div class="brand-subtitle" style="font-size: 0.7rem;">NƠI GỬI TRỌN NIỀM TIN • AN LAO INTERNATIONAL HOSPITAL</div>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-1" style="font-size: 0.86rem;">
+          <li class="nav-item"><a class="nav-link px-2" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link px-2 text-primary fw-bold" href="khoa-phong.html">Khoa & Phòng</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="bac-si.html">Bác sĩ</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="bang-gia-dich-vu.html">Bảng giá</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="huong-dan-kham.html">Hướng dẫn</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="tin-tuc.html">Tin tức</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="hoi-dap.html">Hỏi đáp</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="dat-lich.html">Đặt lịch</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="tra-cuu.html">Tra cứu</a></li>
+          <li class="nav-item ms-xl-1">
+            <a class="btn btn-outline-primary btn-sm fw-semibold px-2" href="admin.html">
+              <i class="bi bi-shield-lock me-1"></i>CMS
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="h2 fw-bold mb-1">Hệ thống Khoa Lâm sàng, Cận lâm sàng & Phòng Chức năng</h1>
+      <p class="mb-0 opacity-75">Cơ cấu tổ chức gồm 08 Khoa Lâm sàng, 04 Khoa Cận lâm sàng và 08 Phòng/Bộ phận chức năng</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="medical-card p-3 p-md-4 mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-8 d-flex flex-wrap gap-2" id="deptGroupButtons">
+          <button type="button" class="btn btn-medical-primary btn-sm" data-group="ALL">Tất cả Khoa/Phòng</button>
+          <button type="button" class="btn btn-outline-primary btn-sm" data-group="LAM_SANG">08 Khoa Lâm sàng</button>
+          <button type="button" class="btn btn-outline-primary btn-sm" data-group="CAN_LAM_SANG">04 Khoa Cận lâm sàng</button>
+          <button type="button" class="btn btn-outline-primary btn-sm" data-group="PHONG_CHUC_NANG">Khối Phòng chức năng</button>
+        </div>
+        <div class="col-lg-4">
+          <input type="text" id="deptKeywordInput" class="form-control" placeholder="Tìm nhanh tên khoa, trưởng khoa..." />
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" id="departmentsGrid"></div>
+  </main>
+
+  <footer class="hospital-footer">
+    <div class="container text-center small">
+      © 2026 Bệnh viện Đa khoa Quốc tế An Lão • Thôn Câu Hạ A, xã An Quang, TP. Hải Phòng
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/services-search.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const grid = document.getElementById("departmentsGrid");
+      const keywordInput = document.getElementById("deptKeywordInput");
+      const buttons = document.querySelectorAll("#deptGroupButtons button");
+      let currentGroup = "ALL";
+
+      const depts = await HospitalStore.getDepartments();
+
+      const groupLabel = {
+        LAM_SANG: { text: "Khoa Lâm sàng", cls: "bg-primary-subtle text-primary" },
+        CAN_LAM_SANG: { text: "Khoa Cận lâm sàng", cls: "bg-success-subtle text-success" },
+        PHONG_CHUC_NANG: { text: "Phòng chức năng", cls: "bg-secondary-subtle text-dark" }
+      };
+
+      function render() {
+        const kw = normalizeVietnamese(keywordInput.value);
+        const filtered = depts.filter(d => {
+          const matchG = currentGroup === "ALL" || d.group === currentGroup;
+          const matchK =
+            normalizeVietnamese(d.name).includes(kw) ||
+            normalizeVietnamese(d.head || "").includes(kw) ||
+            normalizeVietnamese(d.description).includes(kw);
+          return matchG && matchK;
+        });
+
+        grid.innerHTML = filtered.map(d => {
+          const badge = groupLabel[d.group] || groupLabel.LAM_SANG;
+          return `
+            <div class="col-md-6 col-lg-4">
+              <div class="medical-card p-4 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge ${badge.cls}">${badge.text}</span>
+                  <span class="badge bg-light text-dark border">${d.beds || d.code}</span>
+                </div>
+                <h5 class="fw-bold text-dark mb-1">${d.name}</h5>
+                <div class="small text-primary fw-semibold mb-2">
+                  <i class="bi bi-person-check-fill me-1"></i>Phụ trách: ${d.head || "Ban Giám đốc"}
+                </div>
+                <p class="small text-muted flex-grow-1">${d.description}</p>
+                <div class="pt-3 border-top small d-grid gap-1">
+                  <div><i class="bi bi-people-fill text-info-emphasis me-1"></i><strong>Nhân lực:</strong> ${d.staffSummary || "Theo biên chế"}</div>
+                  <div><i class="bi bi-geo-alt-fill text-danger me-1"></i><strong>Vị trí:</strong> ${d.location}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentGroup = btn.dataset.group;
+          buttons.forEach(b => {
+            b.className = b === btn ? "btn btn-medical-primary btn-sm" : "btn btn-outline-primary btn-sm";
+          });
+          render();
+        });
+      });
+
+      keywordInput.addEventListener("input", render);
+      render();
+    });
+  </script>
+</body>
+</html>

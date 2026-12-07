@@ -1,0 +1,55 @@
+@media (max-width: 991.98px) {
+  .hospital-navbar .navbar-collapse {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .hero-banner {
+    padding: 2.5rem 0 3.75rem;
+  }
+
+  .admin-sidebar {
+    min-height: auto;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hospital-topbar {
+    font-size: 0.8rem;
+  }
+
+  .hero-banner h1 {
+    font-size: 1.65rem;
+  }
+
+  .quick-shortcuts-wrapper {
+    margin-top: -1.8rem;
+  }
+
+  .shortcut-card {
+    padding: 1.1rem;
+  }
+
+  .service-table th,
+  .service-table td {
+    font-size: 0.9rem;
+    padding: 0.7rem 0.65rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .brand-title {
+    font-size: 0.92rem;
+  }
+
+  .hero-search-box {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero-search-box button {
+    width: 100%;
+  }
+}

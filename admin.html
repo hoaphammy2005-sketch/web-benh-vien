@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Quản trị Nội dung (CMS) - BVĐK Quốc tế An Lão</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark px-3 py-2 sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+        <div class="hospital-logo-slot" data-size="34"></div>
+        <span>CMS QUẢN TRỊ – BVĐK QUỐC TẾ AN LÃO</span>
+      </a>
+      <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Xem Cổng thông tin</a>
+    </div>
+  </nav>
+
+  <!-- Màn hình Đăng nhập Quản trị -->
+  <section id="adminLoginSection" class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="medical-card p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="hospital-logo-slot mb-3" data-size="68"></div>
+            <h4 class="fw-bold">Đăng nhập Quản trị Hệ thống</h4>
+            <p class="small text-muted">Bộ phận CNTT & Đón tiếp CSKH – BVĐK Quốc tế An Lão</p>
+          </div>
+          <div id="adminLoginError" class="alert alert-danger small d-none"></div>
+          <form id="adminLoginForm">
+            <div class="mb-3">
+              <label for="adminEmailInput" class="form-label fw-semibold">Email quản trị</label>
+              <input type="email" id="adminEmailInput" class="form-control" value="admin@aih.vn" required />
+            </div>
+            <div class="mb-3">
+              <label for="adminPasswordInput" class="form-label fw-semibold">Mật khẩu</label>
+              <input type="password" id="adminPasswordInput" class="form-control" value="Admin@123" required />
+            </div>
+            <button type="submit" class="btn btn-medical-primary w-100 py-2">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập Dashboard
+            </button>
+          </form>
+          <div class="mt-4 p-3 rounded-3 bg-light border small text-muted">
+            <strong>Tài khoản mặc định:</strong><br />
+            Email: <code>admin@aih.vn</code> | Mật khẩu: <code>Admin@123</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Quản trị -->
+  <section id="adminDashboardWrapper" class="container-fluid py-4 d-none">
+    <div class="row g-4">
+      <div class="col-lg-3 col-xl-2">
+        <div class="admin-sidebar p-3">
+          <div class="pb-3 mb-3 border-bottom border-secondary">
+            <small class="text-secondary d-block">Quản trị viên:</small>
+            <strong class="small text-info text-break" id="adminEmailDisplay"></strong>
+          </div>
+          <button type="button" class="admin-nav-btn active" onclick="switchAdminTab('tabAdminAppointments', this)">
+            <i class="bi bi-calendar2-check me-2"></i>Điều phối lịch hẹn
+          </button>
+          <button type="button" class="admin-nav-btn" onclick="switchAdminTab('tabAdminDoctors', this)">
+            <i class="bi bi-person-badge me-2"></i>Đội ngũ Bác sĩ
+          </button>
+          <button type="button" class="admin-nav-btn" onclick="switchAdminTab('tabAdminQa', this)">
+            <i class="bi bi-chat-left-text me-2"></i>Hỏi đáp tư vấn
+          </button>
+          <button type="button" class="admin-nav-btn" onclick="switchAdminTab('tabAdminServices', this)">
+            <i class="bi bi-cash-stack me-2"></i>Bảng giá dịch vụ
+          </button>
+          <button type="button" class="admin-nav-btn" onclick="switchAdminTab('tabAdminArticles', this)">
+            <i class="bi bi-newspaper me-2"></i>Tin tức & Thiết bị
+          </button>
+          <hr class="border-secondary" />
+          <button type="button" class="btn btn-outline-warning btn-sm w-100 mb-2" onclick="HospitalStore.resetAllDemoData(); loadAdminDashboardData();">
+            <i class="bi bi-arrow-repeat me-1"></i>Khôi phục dữ liệu gốc
+          </button>
+          <button type="button" id="adminLogoutBtn" class="btn btn-danger btn-sm w-100">
+            <i class="bi bi-box-arrow-left me-1"></i>Đăng xuất
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-9 col-xl-10">
+        <!-- 4 Thẻ thống kê nhanh đúng mô tả 3.3.5 -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="medical-card p-3 border-start border-4 border-warning">
+              <div class="small text-muted">Phiếu hẹn chờ duyệt</div>
+              <div class="fs-3 fw-bold text-warning-emphasis" id="statPendingAppointments">0</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="medical-card p-3 border-start border-4 border-success">
+              <div class="small text-muted">Phiếu đã xác nhận</div>
+              <div class="fs-3 fw-bold text-success" id="statConfirmedAppointments">0</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="medical-card p-3 border-start border-4 border-primary">
+              <div class="small text-muted">Tổng số Bác sĩ & BGĐ</div>
+              <div class="fs-3 fw-bold text-primary" id="statTotalDoctors">0</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="medical-card p-3 border-start border-4 border-info">
+              <div class="small text-muted">Chuyên khoa vận hành</div>
+              <div class="fs-3 fw-bold text-info-emphasis" id="statTotalSpecialties">25</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Điều phối & Duyệt lịch hẹn -->
+        <div id="tabAdminAppointments" class="admin-tab-pane medical-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h4 class="fw-bold mb-0">Điều phối & Duyệt phiếu đặt lịch khám</h4>
+            <div class="d-flex gap-2">
+              <select id="filterApptStatus" class="form-select form-select-sm" onchange="loadAdminDashboardData()">
+                <option value="ALL">Tất cả trạng thái</option>
+                <option value="PENDING">Chờ xác nhận (PENDING)</option>
+                <option value="CONFIRMED">Đã xác nhận (CONFIRMED)</option>
+                <option value="COMPLETED">Hoàn thành (COMPLETED)</option>
+                <option value="CANCELLED">Đã hủy (CANCELLED)</option>
+              </select>
+              <input type="date" id="filterApptDate" class="form-control form-control-sm" onchange="loadAdminDashboardData()" />
+              <button class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('filterApptDate').value=''; document.getElementById('filterApptStatus').value='ALL'; loadAdminDashboardData();">Xóa lọc</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Mã phiếu</th>
+                  <th>Người bệnh</th>
+                  <th>Chuyên khoa & Bác sĩ</th>
+                  <th>Ngày & Giờ khám</th>
+                  <th>Trạng thái</th>
+                  <th class="text-end">Điều phối</th>
+                </tr>
+              </thead>
+              <tbody id="adminAppointmentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab Bác sĩ -->
+        <div id="tabAdminDoctors" class="admin-tab-pane medical-card p-4 d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0">Quản lý Danh mục Bác sĩ & Ban Giám đốc</h4>
+            <button class="btn btn-medical-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addDoctorModal">
+              <i class="bi bi-plus-lg me-1"></i>Thêm bác sĩ
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Học vị & Họ tên</th>
+                  <th>Khoa chuyên môn</th>
+                  <th>Chức vụ</th>
+                  <th>Lịch công tác</th>
+                  <th class="text-end">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminDoctorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab Hỏi đáp -->
+        <div id="tabAdminQa" class="admin-tab-pane medical-card p-4 d-none">
+          <h4 class="fw-bold mb-3">Quản lý & Phản hồi Câu hỏi Tư vấn</h4>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr><th>Mã phiếu</th><th>Người gửi</th><th>Nội dung câu hỏi</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr>
+              </thead>
+              <tbody id="adminQaTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab Bảng giá -->
+        <div id="tabAdminServices" class="admin-tab-pane medical-card p-4 d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0">Quản lý Bảng giá Dịch vụ</h4>
+            <button class="btn btn-medical-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addServiceModal"><i class="bi bi-plus-lg me-1"></i>Thêm dịch vụ</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr><th>Mã DV</th><th>Tên dịch vụ</th><th>Nhóm</th><th class="text-end">Giá dịch vụ</th><th class="text-end">Giá BHYT</th><th class="text-end">Xóa</th></tr>
+              </thead>
+              <tbody id="adminServicesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab Tin tức -->
+        <div id="tabAdminArticles" class="admin-tab-pane medical-card p-4 d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0">Quản lý Tin tức & Trang thiết bị</h4>
+            <button class="btn btn-medical-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addArticleModal"><i class="bi bi-plus-lg me-1"></i>Đăng bài mới</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr><th>Tiêu đề bài viết</th><th>Chuyên mục</th><th>Ngày đăng</th><th class="text-end">Xóa</th></tr>
+              </thead>
+              <tbody id="adminArticlesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Thêm Bác sĩ -->
+  <div class="modal fade" id="addDoctorModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form id="addDoctorForm" class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold">Thêm hồ sơ Bác sĩ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body d-grid gap-3">
+          <div class="row g-2">
+            <div class="col-4">
+              <label class="form-label small fw-semibold">Học vị</label>
+              <select id="newDoctorDegree" class="form-select">
+                <option value="PGS.TS.BS">PGS.TS.BS</option><option value="TS.BS">TS.BS</option><option value="BSCKII">BSCKII</option>
+                <option value="ThS.BSCKI">ThS.BSCKI</option><option value="BSCKI">BSCKI</option><option value="ThS.BS">ThS.BS</option><option value="BS">BS</option>
+              </select>
+            </div>
+            <div class="col-8">
+              <label class="form-label small fw-semibold">Họ và tên</label>
+              <input type="text" id="newDoctorName" class="form-control" required />
+            </div>
+          </div>
+          <div class="row g-2">
+            <div class="col-8"><label class="form-label small fw-semibold">Khoa chuyên môn</label><select id="newDoctorDept" class="form-select"></select></div>
+            <div class="col-4"><label class="form-label small fw-semibold">Giới tính</label><select id="newDoctorGender" class="form-select"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+          </div>
+          <div><label class="form-label small fw-semibold">Chức vụ</label><input type="text" id="newDoctorPosition" class="form-control" placeholder="VD: Trưởng khoa / Bác sĩ điều trị" required /></div>
+          <div><label class="form-label small fw-semibold">Lĩnh vực chuyên sâu</label><input type="text" id="newDoctorSpecialty" class="form-control" required /></div>
+          <div><label class="form-label small fw-semibold">Lịch công tác hàng tuần</label><input type="text" id="newDoctorSchedule" class="form-control" required /></div>
+          <div><label class="form-label small fw-semibold">Đường dẫn ảnh chân dung (Avatar URL)</label><input type="text" id="newDoctorAvatar" class="form-control" placeholder="VD: img/bac-si-a.png" /></div>
+        </div>
+        <div class="modal-footer"><button type="submit" class="btn btn-medical-primary">Lưu hồ sơ</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Sửa Bác sĩ -->
+  <div class="modal fade" id="editDoctorModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form id="editDoctorForm" class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold">Cập nhật thông tin Bác sĩ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body d-grid gap-3">
+          <input type="hidden" id="editDoctorId" />
+          <div><label class="form-label small fw-semibold">Họ và tên bác sĩ</label><input type="text" id="editDoctorName" class="form-control" readonly /></div>
+          <div><label class="form-label small fw-semibold">Chức vụ</label><input type="text" id="editDoctorPosition" class="form-control" required /></div>
+          <div><label class="form-label small fw-semibold">Lịch công tác hàng tuần</label><input type="text" id="editDoctorSchedule" class="form-control" required /></div>
+          <div><label class="form-label small fw-semibold">Đường dẫn ảnh chân dung đại diện</label><input type="text" id="editDoctorAvatar" class="form-control" placeholder="img/ten-bac-si.png" /></div>
+        </div>
+        <div class="modal-footer"><button type="submit" class="btn btn-success">Cập nhật thay đổi</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Các Modal Hỏi đáp, Dịch vụ, Tin tức -->
+  <div class="modal fade" id="replyQaModal" tabindex="-1"><div class="modal-dialog"><form id="replyQaForm" class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold">Giải đáp câu hỏi</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="replyQaId" /><div class="mb-2 small text-muted">Khách hàng: <strong id="replyPatientInfo"></strong></div><div class="p-3 rounded-3 bg-light border mb-3 small" id="replyQuestionText"></div><textarea id="replyAnswerInput" rows="4" class="form-control" required></textarea></div><div class="modal-footer"><button type="submit" class="btn btn-success">Lưu & Công khai</button></div></form></div></div>
+  <div class="modal fade" id="addServiceModal" tabindex="-1"><div class="modal-dialog"><form id="addServiceForm" class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold">Thêm dịch vụ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body d-grid gap-2"><input type="text" id="newServiceCode" class="form-control" placeholder="Mã DV" required /><select id="newServiceCategory" class="form-select"><option value="Khám bệnh">Khám bệnh</option><option value="Chẩn đoán hình ảnh">Chẩn đoán hình ảnh</option><option value="Xét nghiệm">Xét nghiệm</option></select><input type="text" id="newServiceName" class="form-control" placeholder="Tên dịch vụ" required /><select id="newServiceDept" class="form-select"></select><input type="number" id="newServicePriceStd" class="form-control" placeholder="Giá dịch vụ" required /><input type="number" id="newServicePriceBhyt" class="form-control" placeholder="Giá BHYT" required /><input type="text" id="newServiceNote" class="form-control" placeholder="Ghi chú" /></div><div class="modal-footer"><button type="submit" class="btn btn-medical-primary">Lưu dịch vụ</button></div></form></div></div>
+  <div class="modal fade" id="addArticleModal" tabindex="-1"><div class="modal-dialog"><form id="addArticleForm" class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold">Đăng bài mới</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body d-grid gap-2"><input type="text" id="newArticleTitle" class="form-control" placeholder="Tiêu đề" required /><select id="newArticleCategory" class="form-select"><option value="TIN_HOAT_DONG">Tin hoạt động</option><option value="TRANG_THIET_BI">Trang thiết bị</option></select><textarea id="newArticleSummary" rows="2" class="form-control" placeholder="Tóm tắt" required></textarea><textarea id="newArticleContent" rows="4" class="form-control" placeholder="Nội dung" required></textarea></div><div class="modal-footer"><button type="submit" class="btn btn-medical-primary">Xuất bản</button></div></form></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
